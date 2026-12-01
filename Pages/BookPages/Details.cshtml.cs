@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Barzan_Mark_Lab2.Data;
 using Barzan_Mark_Lab2.Models;
 
-namespace Barzan_Mark_Lab2.Pages.Books
+namespace Barzan_Mark_Lab2.Pages.BookPages
 {
     public class DetailsModel : PageModel
     {
@@ -31,6 +31,9 @@ namespace Barzan_Mark_Lab2.Pages.Books
             var book = await _context.Book
                 .Include(b => b.Publisher)
                 .Include(b => b.Authors)
+                .Include(b=> b.BookCategories)
+                    .ThenInclude(bc => bc.Category)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
 
             if (book is not null)
