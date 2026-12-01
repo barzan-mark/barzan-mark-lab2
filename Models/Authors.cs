@@ -1,4 +1,6 @@
-namespace Barzan_Mark_Lab2.Models;
+using System.ComponentModel.DataAnnotations;
+
+namespace Barzan_Mark_Lab2.Models ;
 
 public class Authors
 {
@@ -11,6 +13,10 @@ public class Authors
     
     public ICollection<Book>? Books { get; set; }
 
-    public string FullName => $"{FirstName} {LastName}";
+    [Display(Name = "Full Name")]
+    public string FullName
+    {
+        get { return FirstName + " " + LastName; }
+    }
 
 }
