@@ -25,4 +25,6 @@ public class Book
     
     [Display(Name = "Categories")]
     public ICollection<BookCategory>? BookCategories { get; set; }
+    
+    public ICollection<Borrowing>? Borrowings { get; set; }
 }
