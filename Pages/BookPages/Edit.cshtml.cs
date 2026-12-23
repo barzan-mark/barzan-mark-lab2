@@ -8,9 +8,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Barzan_Mark_Lab2.Data;
 using Barzan_Mark_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Barzan_Mark_Lab2.Pages.BookPages
 {
+    [Authorize(Roles = "Admin")]
     public class EditModel : BookCategoriesPageModel
     {
         private readonly Barzan_Mark_Lab2.Data.Barzan_Mark_Lab2Context _context;
