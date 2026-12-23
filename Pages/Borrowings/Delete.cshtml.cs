@@ -29,16 +29,19 @@ namespace Barzan_Mark_Lab2.Pages.Borrowings
                 return NotFound();
             }
 
-            var borrowing = await _context.Borrowing.FirstOrDefaultAsync(m => m.ID == id);
+            var borrowing = await _context.Borrowing
+                .Include(b => b.Member)
+                .Include(b => b.Book)
+                .ThenInclude(b => b.Authors)
+                .FirstOrDefaultAsync(m => m.ID == id);
 
-            if (borrowing is not null)
+            if (borrowing == null)
             {
-                Borrowing = borrowing;
-
-                return Page();
+                return NotFound();
             }
+            Borrowing = borrowing;
 
-            return NotFound();
+            return Page();
         }
 
         public async Task<IActionResult> OnPostAsync(int? id)
